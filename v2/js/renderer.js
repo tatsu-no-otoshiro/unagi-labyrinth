@@ -180,7 +180,11 @@ export class Renderer {
             const s = maze.tileSize;
 
             // ベース
-            ctx.fillStyle = CONFIG.COLORS.WALL;
+            ctx.fillStyle =
+                maze.stage === 2
+                    ? "#55445F"
+                    : CONFIG.COLORS.WALL;
+
             ctx.fillRect(x, y, s, s);
 
             // 左上ハイライト
