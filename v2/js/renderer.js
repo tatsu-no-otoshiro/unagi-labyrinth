@@ -182,7 +182,7 @@ export class Renderer {
             // ベース
             ctx.fillStyle =
                 maze.stage === 2
-                    ? "#76508F"
+                    ? "#55445F"
                     : CONFIG.COLORS.WALL;
 
             ctx.fillRect(x, y, s, s);
