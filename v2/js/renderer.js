@@ -58,6 +58,120 @@ export class Renderer {
             canvas.height
         );
 
+        // --------------------
+        // TOXIC POP：水中の濁り
+        // --------------------
+
+        if (maze.stage === 2) {
+
+            const size = Math.min(
+                canvas.width,
+                canvas.height
+            );
+
+            ctx.save();
+
+            // ライムグリーンのスライム状の斑点
+            const drawBlob = (x, y, rx, ry) => {
+
+                ctx.save();
+
+                ctx.translate(x, y);
+                ctx.scale(rx, ry);
+
+                ctx.beginPath();
+                ctx.moveTo(0, -1);
+
+                ctx.bezierCurveTo(
+                    0.8, -1.2,
+                    1.2, -0.3,
+                    0.8, 0.4
+                );
+
+                ctx.bezierCurveTo(
+                    0.5, 1.1,
+                    -0.5, 1.2,
+                    -0.9, 0.5
+                );
+
+                ctx.bezierCurveTo(
+                    -1.3, -0.2,
+                    -0.7, -0.9,
+                    0, -1
+                );
+
+                ctx.closePath();
+                ctx.fill();
+
+                ctx.restore();
+
+            };
+
+            ctx.fillStyle = "#C4E84A";
+            ctx.globalAlpha = 0.20;
+
+            drawBlob(
+                canvas.width * 0.18,
+                canvas.height * 0.28,
+                size * 0.09,
+                size * 0.055
+            );
+
+            drawBlob(
+                canvas.width * 0.78,
+                canvas.height * 0.36,
+                size * 0.12,
+                size * 0.07
+            );
+
+            drawBlob(
+                canvas.width * 0.35,
+                canvas.height * 0.78,
+                size * 0.11,
+                size * 0.06
+            );
+
+            drawBlob(
+                canvas.width * 0.88,
+                canvas.height * 0.82,
+                size * 0.07,
+                size * 0.05
+            );
+
+            // 小さな毒々しい泡
+            ctx.globalAlpha = 0.25;
+            ctx.fillStyle = "#D5F45B";
+
+            const bubbles = [
+                [0.12, 0.55, 4],
+                [0.28, 0.18, 6],
+                [0.62, 0.25, 4],
+                [0.72, 0.72, 5],
+                [0.45, 0.88, 3],
+                [0.91, 0.52, 6],
+                [0.18, 0.88, 4]
+            ];
+
+            for (const b of bubbles) {
+
+                ctx.beginPath();
+
+                ctx.arc(
+                    canvas.width * b[0],
+                    canvas.height * b[1],
+                    b[2],
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.fill();
+
+            }
+
+            ctx.restore();
+
+        }
+
         // 壁
         for (const wall of maze.walls) {
 
