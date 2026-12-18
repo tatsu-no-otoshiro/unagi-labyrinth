@@ -207,7 +207,7 @@ export class Renderer {
 
                     ctx.save();
 
-                    ctx.globalAlpha = 0.5;
+                    ctx.globalAlpha = 0.25;
                     ctx.fillStyle = "#B7E84A";
 
                     ctx.beginPath();
