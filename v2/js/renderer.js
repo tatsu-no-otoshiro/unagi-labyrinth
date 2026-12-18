@@ -23,7 +23,7 @@ export class Renderer {
 
         if (maze.stage === 2) {
 
-            // Stage2: 感染生け簀（濁った養殖水）
+            // Stage2: TOXIC POP（毒々しい感染水）
             grad = ctx.createLinearGradient(
                 0,
                 0,
@@ -31,9 +31,9 @@ export class Renderer {
                 canvas.height
             );
 
-            grad.addColorStop(0.0, "#86b1ab"); // 水面付近
-            grad.addColorStop(0.5, "#7ca8a2"); // 中層
-            grad.addColorStop(1.0, "#5f8882"); // 深部
+            grad.addColorStop(0.0, "#A6C94A"); // 水面：毒々しいライム
+            grad.addColorStop(0.5, "#65A987"); // 中層：濁ったミント
+            grad.addColorStop(1.0, "#286B68"); // 深部：深いターコイズ
 
         } else {
 
