@@ -180,11 +180,7 @@ export class Renderer {
             const s = maze.tileSize;
 
             // ベース
-            ctx.fillStyle =
-                maze.stage === 2
-                    ? "#55445F"
-                    : CONFIG.COLORS.WALL;
-
+            ctx.fillStyle = CONFIG.COLORS.WALL;
             ctx.fillRect(x, y, s, s);
 
             // 左上ハイライト
@@ -196,6 +192,43 @@ export class Renderer {
             ctx.fillStyle = "rgba(0,0,0,0.18)";
             ctx.fillRect(x, y + s - 2, s, 2);
             ctx.fillRect(x + s - 2, y, 2, s);
+
+            // Stage2：壁に付着したライムグリーンの斑点
+            if (maze.stage === 2) {
+
+                const tileX = Math.floor(x / s);
+                const tileY = Math.floor(y / s);
+
+                if ((tileX * 7 + tileY * 11) % 4 === 0) {
+
+                    ctx.save();
+
+                    ctx.globalAlpha = 0.5;
+                    ctx.fillStyle = "#B7E84A";
+
+                    ctx.beginPath();
+                    ctx.arc(
+                        x + s * 0.28,
+                        y + s * 0.32,
+                        Math.max(2, s * 0.055),
+                        0,
+                        Math.PI * 2
+                    );
+                    ctx.fill();
+
+                    ctx.beginPath();
+                    ctx.arc(
+                        x + s * 0.38,
+                        y + s * 0.38,
+                        Math.max(1.5, s * 0.035),
+                        0,
+                        Math.PI * 2
+                    );
+                    ctx.fill();
+
+                    ctx.restore();
+                }
+            }
 
         }
 
