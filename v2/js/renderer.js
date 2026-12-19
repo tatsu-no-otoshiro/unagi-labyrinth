@@ -268,7 +268,7 @@ export class Renderer {
                 const tileX = Math.floor(x / s);
                 const tileY = Math.floor(y / s);
 
-                if ((tileX * 5 + tileY * 3) % 3 === 0) {
+                if ((tileX * 7 + tileY * 11) % 5 === 0) {
 
                     ctx.save();
 
