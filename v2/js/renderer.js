@@ -172,6 +172,52 @@ export class Renderer {
 
         }
 
+        // --------------------
+        // TOXIC POP：水面のゆらぎ
+        // --------------------
+
+        if (maze.stage === 2) {
+
+            ctx.save();
+
+            ctx.strokeStyle = "#D5F45B";
+            ctx.lineWidth = 2;
+            ctx.globalAlpha = 0.16;
+
+            const ripples = [
+                [0.22, 0.20, 34],
+                [0.72, 0.30, 46],
+                [0.42, 0.68, 38],
+                [0.82, 0.82, 30]
+            ];
+
+            for (const r of ripples) {
+
+                const x = canvas.width * r[0];
+                const y = canvas.height * r[1];
+                const radius = r[2];
+
+                ctx.beginPath();
+
+                ctx.ellipse(
+                    x,
+                    y,
+                    radius,
+                    radius * 0.38,
+                    0,
+                    0,
+                    Math.PI * 2
+                );
+
+                ctx.stroke();
+
+            }
+
+            ctx.restore();
+
+        }
+
+
         // 壁
         for (const wall of maze.walls) {
 
