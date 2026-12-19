@@ -196,20 +196,27 @@ export class Renderer {
                 const x = canvas.width * r[0];
                 const y = canvas.height * r[1];
                 const radius = r[2];
+                
+                // 三重の波紋
+                for (let i = 0; i < 3; i++) {
 
-                ctx.beginPath();
+                    const scale = 1 - i * 0.24;
 
-                ctx.ellipse(
-                    x,
-                    y,
-                    radius,
-                    radius * 0.38,
-                    0,
-                    0,
-                    Math.PI * 2
-                );
+                    ctx.beginPath();
 
-                ctx.stroke();
+                    ctx.ellipse(
+                        x,
+                        y,
+                        radius * scale,
+                        radius * 0.38 * scale,
+                        0,
+                        0,
+                        Math.PI * 2
+                    );
+
+                    ctx.stroke();
+
+                }
 
             }
 
