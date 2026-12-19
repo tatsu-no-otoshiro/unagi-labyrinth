@@ -894,7 +894,7 @@ export class Renderer {
 
         // 棘
         ctx.strokeStyle = "rgba(240,68,145,0.85)";
-        ctx.lineWidth = 2;
+        ctx.lineWidth = 2.5;
 
         for (let i = 0; i < spikeCount; i++) {
 
