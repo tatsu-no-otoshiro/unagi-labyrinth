@@ -893,31 +893,7 @@ export class Renderer {
         ctx.translate(virus.x, virus.y);
 
         // 棘
-        // 棘の縁取り
-        ctx.strokeStyle = "rgba(65,35,75,0.9)";
-        ctx.lineWidth = 4;
-
-        for (let i = 0; i < spikeCount; i++) {
-
-            const a = i / spikeCount * Math.PI * 2;
-
-            ctx.beginPath();
-            ctx.moveTo(
-                Math.cos(a) * inner,
-                Math.sin(a) * inner
-            );
-
-            ctx.lineTo(
-                Math.cos(a) * outer,
-                Math.sin(a) * outer
-            );
-
-            ctx.stroke();
-
-        }
-
-        // 棘の本体
-        ctx.strokeStyle = "rgba(217,39,120,1.0)";
+        ctx.strokeStyle = "rgba(240,68,145,0.85)";
         ctx.lineWidth = 2;
 
         for (let i = 0; i < spikeCount; i++) {
