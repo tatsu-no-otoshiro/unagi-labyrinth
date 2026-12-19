@@ -893,7 +893,7 @@ export class Renderer {
         ctx.translate(virus.x, virus.y);
 
         // 棘
-        ctx.strokeStyle = "rgba(80,220,120,0.8)";
+        ctx.strokeStyle = "rgba(240,68,145,0.9)";
         ctx.lineWidth = 2;
 
         for (let i = 0; i < spikeCount; i++) {
