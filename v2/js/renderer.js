@@ -199,7 +199,7 @@ export class Renderer {
                 const y = canvas.height * r[1];
                 const radius = r[2]; 
                 
-                // ゆっくり広がる三重の波紋
+                // ゆっくり広がり、自然に消える三重の波紋
                 for (let i = 0; i < 3; i++) {
 
                     const phase =
@@ -207,6 +207,12 @@ export class Renderer {
 
                     const scale =
                         0.65 + phase * 0.55;
+
+                    // 広がるにつれて透明にする
+                    const fade =
+                        Math.sin(phase * Math.PI);
+
+                    ctx.globalAlpha = 0.16 * fade;
 
                     ctx.beginPath();
 
@@ -223,6 +229,8 @@ export class Renderer {
                     ctx.stroke();
 
                 }
+
+                ctx.globalAlpha = 0.16;
 
             }
 
