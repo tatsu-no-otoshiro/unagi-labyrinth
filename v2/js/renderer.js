@@ -216,12 +216,10 @@ export class Renderer {
 
                     ctx.beginPath();
 
-                    ctx.ellipse(
+                    ctx.arc(
                         x,
                         y,
                         radius * scale,
-                        radius * 0.38 * scale,
-                        0,
                         0,
                         Math.PI * 2
                     );
