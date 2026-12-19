@@ -893,7 +893,7 @@ export class Renderer {
         ctx.translate(virus.x, virus.y);
 
         // 棘
-        ctx.strokeStyle = "#FFF06A";
+        ctx.strokeStyle = "rgba(255,121,94,0.95)";
         ctx.lineWidth = 2;
 
         for (let i = 0; i < spikeCount; i++) {
@@ -916,14 +916,14 @@ export class Renderer {
         }
 
         // 本体
-        ctx.fillStyle = "rgba(240,68,145,0.85)";
+        ctx.fillStyle = "rgba(255,121,94,0.85)";
 
         ctx.beginPath();
         ctx.arc(0, 0, virus.radius, 0, Math.PI * 2);
         ctx.fill();
 
         // 核
-        ctx.fillStyle = "rgba(141,66,181,0.75)";
+        ctx.fillStyle = "rgba(113,59,145,0.80)";
 
         ctx.beginPath();
         ctx.arc(0, 0, virus.radius * 0.45, 0, Math.PI * 2);
