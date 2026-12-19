@@ -923,7 +923,7 @@ export class Renderer {
         ctx.fill();
 
         // 核
-        ctx.fillStyle = "rgba(170,120,255,0.35)";
+        ctx.fillStyle = "rgba(141,66,181,0.65)";
 
         ctx.beginPath();
         ctx.arc(0, 0, virus.radius * 0.45, 0, Math.PI * 2);
