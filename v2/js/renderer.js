@@ -262,6 +262,33 @@ export class Renderer {
             ctx.fillRect(x, y + s - 2, s, 2);
             ctx.fillRect(x + s - 2, y, 2, s);
 
+            // Stage2：壁の紫色に控えめな色むら
+            if (maze.stage === 2) {
+
+                const tileX = Math.floor(x / s);
+                const tileY = Math.floor(y / s);
+
+                if ((tileX * 5 + tileY * 3) % 3 === 0) {
+
+                    ctx.save();
+
+                    ctx.globalAlpha = 0.12;
+                    ctx.fillStyle = "#A17BB5";
+
+                    ctx.beginPath();
+                    ctx.arc(
+                        x + s * 0.68,
+                        y + s * 0.65,
+                        s * 0.22,
+                        0,
+                        Math.PI * 2
+                    );
+                    ctx.fill();
+
+                    ctx.restore();
+                }
+            }
+
             // Stage2：壁に付着したライムグリーンの斑点
             if (maze.stage === 2) {
 
