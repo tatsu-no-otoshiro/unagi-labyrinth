@@ -191,16 +191,22 @@ export class Renderer {
                 [0.82, 0.82, 30]
             ];
 
+            const rippleTime = performance.now() * 0.00025;
+
             for (const r of ripples) {
 
                 const x = canvas.width * r[0];
                 const y = canvas.height * r[1];
-                const radius = r[2];
+                const radius = r[2]; 
                 
-                // 三重の波紋
+                // ゆっくり広がる三重の波紋
                 for (let i = 0; i < 3; i++) {
 
-                    const scale = 1 - i * 0.24;
+                    const phase =
+                        (rippleTime + i * 0.33) % 1;
+
+                    const scale =
+                        0.65 + phase * 0.55;
 
                     ctx.beginPath();
 
