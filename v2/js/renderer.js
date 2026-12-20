@@ -37,7 +37,7 @@ export class Renderer {
 
         } else {
 
-            // Stage1: 従来の明るい水色
+            // Stage1: 澄んだ水中遺跡
             grad = ctx.createLinearGradient(
                 0,
                 0,
@@ -45,8 +45,9 @@ export class Renderer {
                 canvas.height
             );
 
-            grad.addColorStop(0, "#b8e6ff"); // 上
-            grad.addColorStop(1, "#79bddb"); // 下
+            grad.addColorStop(0.0, "#BDEFF2"); // 水面に近い明るい水色
+            grad.addColorStop(0.5, "#78D0D2"); // 中層の青緑
+            grad.addColorStop(1.0, "#267F91"); // 深部の落ち着いた青緑
 
         }
 
