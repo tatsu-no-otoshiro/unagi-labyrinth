@@ -39,6 +39,7 @@ export const CONFIG = {
     COLORS: {
         BACKGROUND: "#9ed8ff",
         WALL: "#355",
+        STAGE1_WALL: "#526F78",
         GOAL: "gold",
 
         EEL: "#5b5538",
