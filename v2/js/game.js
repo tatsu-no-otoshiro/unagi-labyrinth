@@ -94,8 +94,8 @@ export class Game {
 
         this.maxEnemies = 4;
 
-        // Stage2 テスト
-        this.maze.setStage(2);
+        // Stage1 テスト
+        this.maze.setStage(1);
 
         // 敵を初期化（1体）
         this.enemies = [
