@@ -306,6 +306,25 @@ export class Renderer {
             ctx.fillRect(x, y + s - 2, s, 2);
             ctx.fillRect(x + s - 2, y, 2, s);
 
+            // Stage1：石ブロックの目地
+            if (maze.stage === 1) {
+
+                ctx.save();
+
+                ctx.strokeStyle = "rgba(24, 55, 65, 0.38)";
+                ctx.lineWidth = Math.max(1, s * 0.045);
+
+                ctx.strokeRect(
+                    x + 1,
+                    y + 1,
+                    s - 2,
+                    s - 2
+                );
+
+                ctx.restore();
+
+            }
+
             // Stage2：壁の紫色に控えめな色むら
             if (maze.stage === 2) {
 
