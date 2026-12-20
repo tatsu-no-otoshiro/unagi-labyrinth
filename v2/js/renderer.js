@@ -82,18 +82,18 @@ export class Renderer {
 
             // 左側から差し込む光
             ctx.beginPath();
-            ctx.moveTo(canvas.width * 0.02, 0);
-            ctx.lineTo(canvas.width * 0.28, 0);
-            ctx.lineTo(canvas.width * 0.62, canvas.height * 0.8);
-            ctx.lineTo(canvas.width * 0.28, canvas.height * 0.8);
+            ctx.moveTo(canvas.width * 0.04, 0);
+            ctx.lineTo(canvas.width * 0.16, 0);
+            ctx.lineTo(canvas.width * 0.52, canvas.height * 0.8);
+            ctx.lineTo(canvas.width * 0.18, canvas.height * 0.8);
             ctx.closePath();
             ctx.fill();
 
             // 右側から差し込む光
             ctx.beginPath();
-            ctx.moveTo(canvas.width * 0.55, 0);
-            ctx.lineTo(canvas.width * 0.82, 0);
-            ctx.lineTo(canvas.width, canvas.height * 0.8);
+            ctx.moveTo(canvas.width * 0.25, 0);
+            ctx.lineTo(canvas.width * 0.37, 0);
+            ctx.lineTo(canvas.width * 0.98, canvas.height * 0.8);
             ctx.lineTo(canvas.width * 0.68, canvas.height * 0.8);
             ctx.closePath();
             ctx.fill();
