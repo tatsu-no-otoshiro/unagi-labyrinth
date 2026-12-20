@@ -60,7 +60,50 @@ export class Renderer {
         );
 
         // --------------------
-        // TOXIC POP：水中の濁り
+        // Stage1：水中に差し込む光
+        // --------------------
+
+        if (maze.stage === 1) {
+
+            ctx.save();
+
+            const light = ctx.createLinearGradient(
+                0,
+                0,
+                0,
+                canvas.height * 0.8
+            );
+
+            light.addColorStop(0.0, "rgba(255,255,230,0.0)");
+            light.addColorStop(0.35, "rgba(220,255,250,0.13)");
+            light.addColorStop(1.0, "rgba(220,255,250,0.0)");
+
+            ctx.fillStyle = light;
+
+            // 左側から差し込む光
+            ctx.beginPath();
+            ctx.moveTo(canvas.width * 0.08, 0);
+            ctx.lineTo(canvas.width * 0.25, 0);
+            ctx.lineTo(canvas.width * 0.55, canvas.height * 0.8);
+            ctx.lineTo(canvas.width * 0.30, canvas.height * 0.8);
+            ctx.closePath();
+            ctx.fill();
+
+            // 右側から差し込む光
+            ctx.beginPath();
+            ctx.moveTo(canvas.width * 0.58, 0);
+            ctx.lineTo(canvas.width * 0.72, 0);
+            ctx.lineTo(canvas.width * 0.95, canvas.height * 0.8);
+            ctx.lineTo(canvas.width * 0.72, canvas.height * 0.8);
+            ctx.closePath();
+            ctx.fill();
+
+            ctx.restore();
+
+        }
+
+        // --------------------
+        // Stage2：TOXIC POP：水中の濁り
         // --------------------
 
         if (maze.stage === 2) {
@@ -174,7 +217,7 @@ export class Renderer {
         }
 
         // --------------------
-        // TOXIC POP：水面のゆらぎ
+        // Stage2：TOXIC POP：水面のゆらぎ
         // --------------------
 
         if (maze.stage === 2) {
