@@ -75,26 +75,26 @@ export class Renderer {
             );
 
             light.addColorStop(0.0, "rgba(255,255,230,0.0)");
-            light.addColorStop(0.35, "rgba(220,255,250,0.13)");
+            light.addColorStop(0.25, "rgba(230,255,245,0.38)");
             light.addColorStop(1.0, "rgba(220,255,250,0.0)");
 
             ctx.fillStyle = light;
 
             // 左側から差し込む光
             ctx.beginPath();
-            ctx.moveTo(canvas.width * 0.08, 0);
-            ctx.lineTo(canvas.width * 0.25, 0);
-            ctx.lineTo(canvas.width * 0.55, canvas.height * 0.8);
-            ctx.lineTo(canvas.width * 0.30, canvas.height * 0.8);
+            ctx.moveTo(canvas.width * 0.02, 0);
+            ctx.lineTo(canvas.width * 0.28, 0);
+            ctx.lineTo(canvas.width * 0.62, canvas.height * 0.8);
+            ctx.lineTo(canvas.width * 0.28, canvas.height * 0.8);
             ctx.closePath();
             ctx.fill();
 
             // 右側から差し込む光
             ctx.beginPath();
-            ctx.moveTo(canvas.width * 0.58, 0);
-            ctx.lineTo(canvas.width * 0.72, 0);
-            ctx.lineTo(canvas.width * 0.95, canvas.height * 0.8);
-            ctx.lineTo(canvas.width * 0.72, canvas.height * 0.8);
+            ctx.moveTo(canvas.width * 0.55, 0);
+            ctx.lineTo(canvas.width * 0.82, 0);
+            ctx.lineTo(canvas.width, canvas.height * 0.8);
+            ctx.lineTo(canvas.width * 0.68, canvas.height * 0.8);
             ctx.closePath();
             ctx.fill();
 
