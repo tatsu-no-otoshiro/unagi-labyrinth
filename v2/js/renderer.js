@@ -352,6 +352,39 @@ export class Renderer {
                 }
             }
 
+            // Stage1：古い石材のひび割れ
+            if (maze.stage === 1) {
+
+                const tileX = Math.floor(x / s);
+                const tileY = Math.floor(y / s);
+
+                const crackSeed =
+                    Math.sin(tileX * 91.7 + tileY * 137.3) * 43758.5453;
+
+                const crack = crackSeed - Math.floor(crackSeed);
+
+                // ごく一部のブロックだけにひび割れ
+                if (crack > 0.88) {
+
+                    ctx.save();
+
+                    ctx.strokeStyle = "rgba(25, 48, 55, 0.45)";
+                    ctx.lineWidth = 1.2;
+                    ctx.lineCap = "round";
+                    ctx.lineJoin = "round";
+
+                    ctx.beginPath();
+                    ctx.moveTo(x + s * 0.35, y + s * 0.25);
+                    ctx.lineTo(x + s * 0.43, y + s * 0.43);
+                    ctx.lineTo(x + s * 0.38, y + s * 0.58);
+                    ctx.lineTo(x + s * 0.55, y + s * 0.72);
+
+                    ctx.stroke();
+
+                    ctx.restore();
+                }
+            }
+
             // 左上ハイライト
             ctx.fillStyle = "rgba(255,255,255,0.10)";
             ctx.fillRect(x, y, s, 2);
