@@ -116,7 +116,7 @@ export class Renderer {
 
             const time = performance.now() * 0.008;
 
-            for (let i = 0; i < 16; i++) {
+            for (let i = 0; i < 22; i++) {
 
                 // 粒子ごとに異なる初期位置
                 const baseX = (i * 137.5) % canvas.width;
