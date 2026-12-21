@@ -97,14 +97,22 @@ export class Game {
         // Stage1 テスト
         this.maze.setStage(1);
 
-        // 敵を初期化（1体）
-        this.enemies = [
-            {
-                x: this.maze.offsetX + this.maze.tileSize * 1.5,
-                y: this.maze.offsetY + this.maze.tileSize * 1.5,
-                radius: 12
-            }
-        ];
+        // 敵を初期化
+        if (this.maze.stage === 2) {
+
+            this.enemies = [
+                {
+                    x: this.maze.offsetX + this.maze.tileSize * 1.5,
+                    y: this.maze.offsetY + this.maze.tileSize * 1.5,
+                    radius: 12
+                }
+            ];
+
+        } else {
+
+            this.enemies = [];
+
+        }
 
         this.eel.reset();
         this.input.reset();
