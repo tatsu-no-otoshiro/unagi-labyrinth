@@ -332,6 +332,11 @@ export class Renderer {
 
                     ctx.save();
 
+                    // 苔の描画範囲をブロック内に制限
+                    ctx.beginPath();
+                    ctx.rect(x, y, s, s);
+                    ctx.clip();
+
                     ctx.fillStyle = "rgba(91, 125, 78, 0.60)";
 
                     ctx.beginPath();
