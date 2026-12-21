@@ -69,7 +69,7 @@ export class Renderer {
 
             // 光のゆるやかな揺らぎ
             ctx.globalAlpha =
-                0.78 + Math.sin(performance.now() * 0.0005) * 0.15;
+                0.1 + (Math.sin(performance.now() * 0.002) + 1) * 0.45;
 
             const light = ctx.createLinearGradient(
                 0,
