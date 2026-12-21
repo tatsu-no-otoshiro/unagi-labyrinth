@@ -437,15 +437,20 @@ export class Renderer {
                         const dy = points[2][1] - points[1][1];
 
                         const direction = randomValue(6) > 0.5 ? 1 : -1;
-                        const branchLength = 0.15 + randomValue(7) * 0.12;
 
-                        // メインの線に対して斜め方向へ分岐
+                        // 枝の長さを少し長めに設定
+                        const branchLength = 0.22 + randomValue(7) * 0.15;
+
+                        // メインの線の方向を正規化
+                        const magnitude = Math.hypot(dx, dy);
+
+                        // メインの線に対して垂直方向へ分岐
                         const branchX = Math.max(0.05, Math.min(0.95,
-                            branchStart[0] - dy * branchLength * direction
+                            branchStart[0] - (dy / magnitude) * branchLength * direction
                         ));
 
                         const branchY = Math.max(0.05, Math.min(0.95,
-                            branchStart[1] + dx * branchLength * direction
+                            branchStart[1] + (dx / magnitude) * branchLength * direction
                         ));
 
                         ctx.beginPath();
