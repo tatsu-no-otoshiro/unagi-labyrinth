@@ -310,6 +310,43 @@ export class Renderer {
 
             }
 
+            // Stage1：石材に付着した苔
+            if (maze.stage === 1) {
+
+                const tileX = Math.floor(x / s);
+                const tileY = Math.floor(y / s);
+
+                const mossSeed =
+                    Math.sin(tileX * 73.1 + tileY * 191.7) * 43758.5453;
+
+                const moss = mossSeed - Math.floor(mossSeed);
+
+                // 一部のブロックだけに苔を配置
+                if (moss > 0.78) {
+
+                    const posX = Math.sin(tileX * 41.3 + tileY * 17.7);
+                    const posY = Math.sin(tileX * 13.7 + tileY * 53.1);
+
+                    const mossX = x + s * (0.25 + (posX + 1) * 0.25);
+                    const mossY = y + s * (0.55 + (posY + 1) * 0.15);
+
+                    ctx.save();
+
+                    ctx.fillStyle = "rgba(91, 125, 78, 0.38)";
+
+                    ctx.beginPath();
+                    ctx.moveTo(mossX, mossY);
+                    ctx.lineTo(mossX + s * 0.18, mossY - s * 0.08);
+                    ctx.lineTo(mossX + s * 0.28, mossY + s * 0.02);
+                    ctx.lineTo(mossX + s * 0.16, mossY + s * 0.13);
+                    ctx.lineTo(mossX - s * 0.06, mossY + s * 0.10);
+                    ctx.closePath();
+                    ctx.fill();
+
+                    ctx.restore();
+                }
+            }
+
             // 左上ハイライト
             ctx.fillStyle = "rgba(255,255,255,0.10)";
             ctx.fillRect(x, y, s, 2);
