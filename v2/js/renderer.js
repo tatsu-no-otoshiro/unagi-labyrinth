@@ -306,33 +306,6 @@ export class Renderer {
             ctx.fillRect(x, y + s - 2, s, 2);
             ctx.fillRect(x + s - 2, y, 2, s);
 
-            // Stage1：古い石材の色むら
-            if (maze.stage === 1) {
-
-                const tileX = Math.floor(x / s);
-                const tileY = Math.floor(y / s);
-
-                ctx.save();
-
-                ctx.globalAlpha = 0.13;
-                ctx.fillStyle = "#B7D2D0";
-
-                ctx.beginPath();
-                ctx.ellipse(
-                    x + s * 0.35,
-                    y + s * 0.32,
-                    s * 0.22,
-                    s * 0.12,
-                    -0.3,
-                    0,
-                    Math.PI * 2
-                );
-                ctx.fill();
-
-                ctx.restore();
-
-            }
-
             // Stage2：壁の紫色に控えめな色むら
             if (maze.stage === 2) {
 
