@@ -149,6 +149,53 @@ export class Renderer {
         }
 
         // --------------------
+        // Stage1：水底に揺らめく反射光
+        // --------------------
+
+        if (maze.stage === 1) {
+
+            ctx.save();
+
+            const time = performance.now() * 0.0004;
+
+            // 淡い反射光を描く
+            const x = canvas.width * (
+                0.5 + Math.sin(time) * 0.08
+            );
+
+            const y = canvas.height * 0.55;
+
+            const radius = Math.min(
+                canvas.width,
+                canvas.height
+            ) * 0.12;
+
+            const lightSpot = ctx.createRadialGradient(
+                x, y, 0,
+                x, y, radius
+            );
+
+            lightSpot.addColorStop(
+                0,
+                "rgba(220, 255, 245, 0.12)"
+            );
+
+            lightSpot.addColorStop(
+                1,
+                "rgba(220, 255, 245, 0)"
+            );
+
+            ctx.fillStyle = lightSpot;
+
+            ctx.beginPath();
+            ctx.arc(x, y, radius, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.restore();
+
+        }
+
+        // --------------------
         // Stage2：TOXIC POP：水中の濁り
         // --------------------
 
