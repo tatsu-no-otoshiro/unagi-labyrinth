@@ -177,7 +177,7 @@ export class Renderer {
 
             lightSpot.addColorStop(
                 0,
-                "rgba(220, 255, 245, 0.12)"
+                "rgba(220, 255, 245, 0.30)"
             );
 
             lightSpot.addColorStop(
