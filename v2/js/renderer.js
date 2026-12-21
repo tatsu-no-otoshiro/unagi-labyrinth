@@ -336,10 +336,10 @@ export class Renderer {
 
                     ctx.beginPath();
                     ctx.moveTo(mossX, mossY);
-                    ctx.lineTo(mossX + s * 0.18, mossY - s * 0.08);
-                    ctx.lineTo(mossX + s * 0.28, mossY + s * 0.02);
-                    ctx.lineTo(mossX + s * 0.16, mossY + s * 0.13);
-                    ctx.lineTo(mossX - s * 0.06, mossY + s * 0.10);
+                    ctx.lineTo(mossX + s * 0.24, mossY - s * 0.10);
+                    ctx.lineTo(mossX + s * 0.38, mossY + s * 0.02);
+                    ctx.lineTo(mossX + s * 0.22, mossY + s * 0.18);
+                    ctx.lineTo(mossX - s * 0.10, mossY + s * 0.14);
                     ctx.closePath();
                     ctx.fill();
 
