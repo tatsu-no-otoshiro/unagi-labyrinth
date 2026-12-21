@@ -687,9 +687,9 @@ export class Renderer {
                 r * 2.2
             );
 
-            glow.addColorStop(0, "rgba(180, 255, 255, 0.35)");
-            glow.addColorStop(0.5, "rgba(100, 235, 245, 0.16)");
-            glow.addColorStop(1, "rgba(100, 235, 245, 0)");
+            glow.addColorStop(0, "rgba(255, 255, 255, 0.45)");
+            glow.addColorStop(0.5, "rgba(225, 255, 255, 0.22)");
+            glow.addColorStop(1, "rgba(225, 255, 255, 0)");
 
             ctx.globalAlpha = pulse;
             ctx.fillStyle = glow;
