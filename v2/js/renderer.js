@@ -332,7 +332,7 @@ export class Renderer {
 
                     ctx.save();
 
-                    ctx.fillStyle = "rgba(91, 125, 78, 0.38)";
+                    ctx.fillStyle = "rgba(91, 125, 78, 0.60)";
 
                     ctx.beginPath();
                     ctx.moveTo(mossX, mossY);
