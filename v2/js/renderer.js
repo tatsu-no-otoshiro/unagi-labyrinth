@@ -426,6 +426,44 @@ export class Renderer {
                     ctx.lineTo(x + s * points[1][0], y + s * points[1][1]);
                     ctx.lineTo(x + s * points[2][0], y + s * points[2][1]);
                     ctx.stroke();
+
+                    // 枝分かれ：一部のひび割れだけに追加
+                    if (randomValue(5) > 0.5) {
+
+                        // メインのひびから枝を伸ばす
+                        const branchStart = points[1];
+
+                        const dx = points[2][0] - points[1][0];
+                        const dy = points[2][1] - points[1][1];
+
+                        const direction = randomValue(6) > 0.5 ? 1 : -1;
+                        const branchLength = 0.08 + randomValue(7) * 0.08;
+
+                        // メインの線に対して斜め方向へ分岐
+                        const branchX = Math.max(0.05, Math.min(0.95,
+                            branchStart[0] - dy * branchLength * direction
+                        ));
+
+                        const branchY = Math.max(0.05, Math.min(0.95,
+                            branchStart[1] + dx * branchLength * direction
+                        ));
+
+                        ctx.beginPath();
+                        ctx.lineWidth = 0.8;
+
+                        ctx.moveTo(
+                            x + s * branchStart[0],
+                            y + s * branchStart[1]
+                        );
+
+                        ctx.lineTo(
+                            x + s * branchX,
+                            y + s * branchY
+                        );
+
+                        ctx.stroke();
+                    }
+
                     ctx.restore();
                 }
 
