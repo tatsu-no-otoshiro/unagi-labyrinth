@@ -664,21 +664,76 @@ export class Renderer {
             }
 
         }
-
+ 
         // ゴール
-        ctx.fillStyle = CONFIG.COLORS.GOAL;
 
-        ctx.beginPath();
+        if (maze.stage === 1) {
 
-        ctx.arc(
-            maze.goal.x,
-            maze.goal.y,
-            maze.goal.radius,
-            0,
-            Math.PI * 2
-        );
+            ctx.save();
 
-        ctx.fill();
+            // 光のゆるやかな明滅
+            const pulse =
+                0.85 + Math.sin(performance.now() * 0.002) * 0.15;
+
+            const r = maze.goal.radius;
+
+            // 外側の淡い光
+            const glow = ctx.createRadialGradient(
+                maze.goal.x,
+                maze.goal.y,
+                r * 0.2,
+                maze.goal.x,
+                maze.goal.y,
+                r * 2.2
+            );
+
+            glow.addColorStop(0, "rgba(180, 255, 255, 0.35)");
+            glow.addColorStop(0.5, "rgba(100, 235, 245, 0.16)");
+            glow.addColorStop(1, "rgba(100, 235, 245, 0)");
+
+            ctx.globalAlpha = pulse;
+            ctx.fillStyle = glow;
+
+            ctx.beginPath();
+            ctx.arc(
+                maze.goal.x,
+                maze.goal.y,
+                r * 2.2,
+                0,
+                Math.PI * 2
+            );
+            ctx.fill();
+
+            // 中央の神秘的な光
+            const core = ctx.createRadialGradient(
+                maze.goal.x - r * 0.2,
+                maze.goal.y - r * 0.2,
+                0,
+                maze.goal.x,
+                maze.goal.y,
+                r
+            );
+
+            core.addColorStop(0, "#FFFFFF");
+            core.addColorStop(0.45, "#C8FFFF");
+            core.addColorStop(1, "#58C8D8");
+
+            ctx.globalAlpha = 1;
+            ctx.fillStyle = core;
+
+            ctx.beginPath();
+            ctx.arc(
+                maze.goal.x,
+                maze.goal.y,
+                r,
+                0,
+                Math.PI * 2
+            );
+            ctx.fill();
+
+            ctx.restore();
+
+        }
 
         // --------------------
         // 胴体
