@@ -684,7 +684,7 @@ export class Renderer {
                 r * 0.2,
                 maze.goal.x,
                 maze.goal.y,
-                r * 2.2
+                r * 1.8
             );
 
             glow.addColorStop(0, "rgba(255, 255, 255, 0.75)");
@@ -698,7 +698,7 @@ export class Renderer {
             ctx.arc(
                 maze.goal.x,
                 maze.goal.y,
-                r * 2.2,
+                r * 1.8,
                 0,
                 Math.PI * 2
             );
