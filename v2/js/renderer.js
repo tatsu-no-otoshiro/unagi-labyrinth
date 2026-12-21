@@ -163,11 +163,13 @@ export class Renderer {
 
                 const x =
                     canvas.width * (0.12 + i * 0.27)
-                    + Math.sin(time + i) * canvas.width * 0.015;
+                    + Math.sin(time + i) * canvas.width * 0.015
+                    - (i === 2 ? canvas.width * 0.06 : 0);
 
                 const y =
                     canvas.height * (0.48 + i * 0.11)
-                    + Math.sin(time * 0.8 + i) * canvas.height * 0.008;
+                    + Math.sin(time * 0.8 + i) * canvas.height * 0.008
+                    - (i === 2 ? canvas.height * 0.04 : 0);
 
                 const w = canvas.width * 0.25;
                 const h = canvas.height * 0.018;
