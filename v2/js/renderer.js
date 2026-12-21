@@ -673,7 +673,7 @@ export class Renderer {
 
             // 光のゆるやかな明滅
             const pulse =
-                0.85 + Math.sin(performance.now() * 0.002) * 0.15;
+                0.65 + Math.sin(performance.now() * 0.003) * 0.35;
 
             const r = maze.goal.radius;
 
