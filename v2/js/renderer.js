@@ -107,6 +107,44 @@ export class Renderer {
         }
 
         // --------------------
+        // Stage1：水中を漂う微細な浮遊粒子
+        // --------------------
+
+        if (maze.stage === 1) {
+
+            ctx.save();
+
+            const time = performance.now() * 0.008;
+
+            for (let i = 0; i < 16; i++) {
+
+                // 粒子ごとに異なる初期位置
+                const baseX = (i * 137.5) % canvas.width;
+                const baseY = (i * 83.7) % canvas.height;
+
+                // ゆっくり漂う
+                const x = (baseX + time * (0.3 + (i % 3) * 0.15))
+                    % canvas.width;
+
+                const y = (baseY + Math.sin(time * 0.03 + i) * 5
+                    + time * 0.03) % canvas.height;
+
+                const radius = 1 + (i % 3) * 0.5;
+
+                ctx.globalAlpha = 0.25 + (i % 3) * 0.05;
+                ctx.fillStyle = "#E8FFFF";
+
+                ctx.beginPath();
+                ctx.arc(x, y, radius, 0, Math.PI * 2);
+                ctx.fill();
+
+            }
+
+            ctx.restore();
+
+        }
+
+        // --------------------
         // Stage2：TOXIC POP：水中の濁り
         // --------------------
 
