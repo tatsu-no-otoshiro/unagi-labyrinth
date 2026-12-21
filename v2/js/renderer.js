@@ -437,7 +437,7 @@ export class Renderer {
                         const dy = points[2][1] - points[1][1];
 
                         const direction = randomValue(6) > 0.5 ? 1 : -1;
-                        const branchLength = 0.08 + randomValue(7) * 0.08;
+                        const branchLength = 0.15 + randomValue(7) * 0.12;
 
                         // メインの線に対して斜め方向へ分岐
                         const branchX = Math.max(0.05, Math.min(0.95,
@@ -449,7 +449,7 @@ export class Renderer {
                         ));
 
                         ctx.beginPath();
-                        ctx.lineWidth = 0.8;
+                        ctx.lineWidth = 1.0;
 
                         ctx.moveTo(
                             x + s * branchStart[0],
