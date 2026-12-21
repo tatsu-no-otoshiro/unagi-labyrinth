@@ -172,7 +172,7 @@ export class Renderer {
                 const w = canvas.width * 0.25;
                 const h = canvas.height * 0.018;
 
-                ctx.fillStyle = "rgba(220, 255, 245, 0.20)";
+                ctx.fillStyle = "rgba(220, 255, 245, 0.08)";
 
                 ctx.beginPath();
 
