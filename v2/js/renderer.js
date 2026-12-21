@@ -364,7 +364,7 @@ export class Renderer {
                 const crack = crackSeed - Math.floor(crackSeed);
 
                 // ごく一部のブロックだけにひび割れ
-                if (crack > 0.88) {
+                if (crack > 0.84) {
 
                     // ブロックごとに異なる値を作る
                     const randomValue = (n) => {
