@@ -366,47 +366,61 @@ export class Renderer {
                 // ごく一部のブロックだけにひび割れ
                 if (crack > 0.88) {
 
-                    ctx.save();
+                    // ブロックごとに異なる値を作る
+                    const randomValue = (n) => {
+                        const v = Math.sin(
+                            tileX * (91.7 + n * 13.1) +
+                            tileY * (137.3 + n * 17.7)
+                        ) * 43758.5453;
 
-                    ctx.strokeStyle = "rgba(25, 48, 55, 0.45)";
-                    ctx.lineWidth = 1.2;
-                    ctx.lineCap = "round";
-                    ctx.lineJoin = "round";
+                        return v - Math.floor(v);
+                    };
 
-                    // ひび割れの開始位置をブロックの4辺から選ぶ
-                    const edge = Math.floor(crack * 4) % 4;
+                    // 開始位置・長さ・折れ方を個別に決定
+                    const edge = Math.floor(randomValue(1) * 4);
+                    const pos = 0.2 + randomValue(2) * 0.6;
+                    const length = 0.18 + randomValue(3) * 0.22;
+                    const bend = (randomValue(4) - 0.5) * 0.18;
 
-                    const start = [
-                        [0, 0.25 + crack * 0.5],
-                        [1, 0.25 + crack * 0.5],
-                        [0.25 + crack * 0.5, 0],
-                        [0.25 + crack * 0.5, 1]
-                    ][edge];
+                    let points;
 
-                    // ひび割れの進行方向と長さ
-                    const length = 0.18 + crack * 0.16;
-                    const bend = 0.08 + crack * 0.10;
+                    if (edge === 0) {
+                        // 左端から
+                        points = [
+                            [0, pos],
+                            [length, pos + bend],
+                            [length * 1.5, pos + bend - 0.05]
+                        ];
+                    } else if (edge === 1) {
+                        // 右端から
+                        points = [
+                            [1, pos],
+                            [1 - length, pos + bend],
+                            [1 - length * 1.5, pos + bend - 0.05]
+                        ];
+                    } else if (edge === 2) {
+                        // 上端から
+                        points = [
+                            [pos, 0],
+                            [pos + bend, length],
+                            [pos + bend - 0.05, length * 1.5]
+                        ];
+                    } else {
+                        // 下端から
+                        points = [
+                            [pos, 1],
+                            [pos + bend, 1 - length],
+                            [pos + bend - 0.05, 1 - length * 1.5]
+                        ];
+                    }
 
                     ctx.beginPath();
-                    ctx.moveTo(
-                        x + s * start[0],
-                        y + s * start[1]
-                    );
-
-                    ctx.lineTo(
-                        x + s * (start[0] + (edge === 0 ? length : edge === 1 ? -length : bend)),
-                        y + s * (start[1] + (edge === 2 ? length : edge === 3 ? -length : bend))
-                    );
-
-                    ctx.lineTo(
-                        x + s * (start[0] + (edge === 0 ? length + bend : edge === 1 ? -length - bend : bend * 0.4)),
-                        y + s * (start[1] + (edge === 2 ? length + bend : edge === 3 ? -length - bend : length))
-                    );
-
+                    ctx.moveTo(x + s * points[0][0], y + s * points[0][1]);
+                    ctx.lineTo(x + s * points[1][0], y + s * points[1][1]);
+                    ctx.lineTo(x + s * points[2][0], y + s * points[2][1]);
                     ctx.stroke();
-
-                    ctx.restore();
                 }
+
             }
 
             // 左上ハイライト
