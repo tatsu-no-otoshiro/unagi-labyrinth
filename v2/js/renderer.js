@@ -373,11 +373,35 @@ export class Renderer {
                     ctx.lineCap = "round";
                     ctx.lineJoin = "round";
 
+                    // ひび割れの開始位置をブロックの4辺から選ぶ
+                    const edge = Math.floor(crack * 4) % 4;
+
+                    const start = [
+                        [0, 0.25 + crack * 0.5],
+                        [1, 0.25 + crack * 0.5],
+                        [0.25 + crack * 0.5, 0],
+                        [0.25 + crack * 0.5, 1]
+                    ][edge];
+
+                    // ひび割れの進行方向と長さ
+                    const length = 0.18 + crack * 0.16;
+                    const bend = 0.08 + crack * 0.10;
+
                     ctx.beginPath();
-                    ctx.moveTo(x + s * 0.35, y + s * 0.25);
-                    ctx.lineTo(x + s * 0.43, y + s * 0.43);
-                    ctx.lineTo(x + s * 0.38, y + s * 0.58);
-                    ctx.lineTo(x + s * 0.55, y + s * 0.72);
+                    ctx.moveTo(
+                        x + s * start[0],
+                        y + s * start[1]
+                    );
+
+                    ctx.lineTo(
+                        x + s * (start[0] + (edge === 0 ? length : edge === 1 ? -length : bend)),
+                        y + s * (start[1] + (edge === 2 ? length : edge === 3 ? -length : bend))
+                    );
+
+                    ctx.lineTo(
+                        x + s * (start[0] + (edge === 0 ? length + bend : edge === 1 ? -length - bend : bend * 0.4)),
+                        y + s * (start[1] + (edge === 2 ? length + bend : edge === 3 ? -length - bend : length))
+                    );
 
                     ctx.stroke();
 
