@@ -296,6 +296,20 @@ export class Renderer {
 
             ctx.fillRect(x, y, s, s);
 
+            // Stage1：石材ごとの微妙な色むら
+            if (maze.stage === 1) {
+
+                const tileX = Math.floor(x / s);
+                const tileY = Math.floor(y / s);
+
+                const seed = Math.sin(tileX * 127.1 + tileY * 311.7) * 43758.5453;
+                const variation = seed - Math.floor(seed);
+
+                ctx.fillStyle = `rgba(210, 230, 220, ${variation * 0.12})`;
+                ctx.fillRect(x, y, s, s);
+
+            }
+
             // 左上ハイライト
             ctx.fillStyle = "rgba(255,255,255,0.10)";
             ctx.fillRect(x, y, s, 2);
