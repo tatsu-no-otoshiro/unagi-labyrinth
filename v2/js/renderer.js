@@ -156,40 +156,60 @@ export class Renderer {
 
             ctx.save();
 
-            const time = performance.now() * 0.0004;
+            const time = performance.now() * 0.0005;
 
-            // 淡い反射光を描く
-            const x = canvas.width * (
-                0.5 + Math.sin(time) * 0.08
-            );
+            // 横長の反射光を3本描く
+            for (let i = 0; i < 3; i++) {
 
-            const y = canvas.height * 0.55;
+                const x =
+                    canvas.width * (0.12 + i * 0.27)
+                    + Math.sin(time + i) * canvas.width * 0.015;
 
-            const radius = Math.min(
-                canvas.width,
-                canvas.height
-            ) * 0.12;
+                const y =
+                    canvas.height * (0.48 + i * 0.11)
+                    + Math.sin(time * 0.8 + i) * canvas.height * 0.008;
 
-            const lightSpot = ctx.createRadialGradient(
-                x, y, 0,
-                x, y, radius
-            );
+                const w = canvas.width * 0.25;
+                const h = canvas.height * 0.018;
 
-            lightSpot.addColorStop(
-                0,
-                "rgba(220, 255, 245, 0.30)"
-            );
+                ctx.fillStyle = "rgba(220, 255, 245, 0.20)";
 
-            lightSpot.addColorStop(
-                1,
-                "rgba(220, 255, 245, 0)"
-            );
+                ctx.beginPath();
 
-            ctx.fillStyle = lightSpot;
+                ctx.moveTo(x, y);
 
-            ctx.beginPath();
-            ctx.arc(x, y, radius, 0, Math.PI * 2);
-            ctx.fill();
+                ctx.quadraticCurveTo(
+                    x + w * 0.25,
+                    y - h * 1.5,
+                    x + w * 0.5,
+                    y
+                );
+
+                ctx.quadraticCurveTo(
+                    x + w * 0.8,
+                    y + h * 1.5,
+                    x + w,
+                    y - h * 0.2
+                );
+
+                ctx.quadraticCurveTo(
+                    x + w * 0.75,
+                    y + h * 0.5,
+                    x + w * 0.5,
+                    y + h * 0.2
+                );
+
+                ctx.quadraticCurveTo(
+                    x + w * 0.2,
+                    y + h,
+                    x,
+                    y
+                );
+
+                ctx.closePath();
+                ctx.fill();
+
+            }
 
             ctx.restore();
 
