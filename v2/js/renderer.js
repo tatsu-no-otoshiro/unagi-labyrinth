@@ -414,11 +414,19 @@ export class Renderer {
                         ];
                     }
 
+                    ctx.save();
+
+                    ctx.strokeStyle = "rgba(25, 48, 55, 0.45)";
+                    ctx.lineWidth = 1.2;
+                    ctx.lineCap = "butt";
+                    ctx.lineJoin = "round";
+
                     ctx.beginPath();
                     ctx.moveTo(x + s * points[0][0], y + s * points[0][1]);
                     ctx.lineTo(x + s * points[1][0], y + s * points[1][1]);
                     ctx.lineTo(x + s * points[2][0], y + s * points[2][1]);
                     ctx.stroke();
+                    ctx.restore();
                 }
 
             }
