@@ -101,8 +101,8 @@ export class Renderer {
             ctx.beginPath();
             ctx.moveTo(canvas.width * 0.25, 0);
             ctx.lineTo(canvas.width * 0.37, 0);
-            ctx.lineTo(canvas.width * 0.98, canvas.height * 0.8);
-            ctx.lineTo(canvas.width * 0.68, canvas.height * 0.8);
+            ctx.lineTo(canvas.width * 0.98 + lightShift, canvas.height * 0.8);
+            ctx.lineTo(canvas.width * 0.68 + lightShift, canvas.height * 0.8);
             ctx.closePath();
             ctx.fill();
 
