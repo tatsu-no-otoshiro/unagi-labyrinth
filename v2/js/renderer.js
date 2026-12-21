@@ -129,7 +129,7 @@ export class Renderer {
                 const y = (baseY + Math.sin(time * 0.03 + i) * 5
                     + time * 0.03) % canvas.height;
 
-                const radius = 1 + (i % 3) * 0.5;
+                const radius = 1.5 + (i % 3) * 0.5;
 
                 ctx.globalAlpha = 0.25 + (i % 3) * 0.05;
                 ctx.fillStyle = "#E8FFFF";
