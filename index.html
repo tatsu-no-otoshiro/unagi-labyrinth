@@ -1,3 +1,4 @@
+
 <!DOCTYPE html>
 <html lang="ja">
 <head>
@@ -7,211 +8,231 @@
 <title>ウナギの迷宮</title>
 
 <style>
-
-body{
-    margin:0;
-    background:#0b2538;
-    color:white;
-    font-family:Meiryo,sans-serif;
-    text-align:center;
+:root {
+    --background: #F5F1E8;
+    --text: #252522;
+    --eel: #5b5538;
+    --muted: #89877D;
+    --line: #DCD7CA;
 }
 
-header{
-    background:#114b73;
-    padding:40px 20px;
+* {
+    box-sizing: border-box;
 }
 
-h1{
-    margin:0;
-    font-size:48px;
+body {
+    margin: 0;
+    background: var(--background);
+    color: var(--text);
+    font-family: "Helvetica Neue", Arial, "Meiryo", sans-serif;
 }
 
-.subtitle{
-    font-size:22px;
-    margin-top:10px;
-    color:#ffd54f;
+header {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 75px 24px 55px;
 }
 
-main{
-    max-width:900px;
-    margin:auto;
-    padding:40px 20px;
+.eyebrow {
+    color: var(--eel);
+    font-size: 12px;
+    letter-spacing: 0.2em;
+    font-weight: 600;
 }
 
-.card{
-
-    background:#174a69;
-    border-radius:15px;
-    margin:25px auto;
-    padding:25px;
-    width:80%;
-    box-shadow:0 0 10px rgba(0,0,0,.3);
-
+h1 {
+    margin: 18px 0 8px;
+    font-size: clamp(36px, 7vw, 58px);
+    font-weight: 600;
+    letter-spacing: 0.04em;
 }
 
-.latest{
-
-    border:4px solid gold;
-
+.subtitle {
+    color: var(--muted);
+    font-size: 13px;
+    letter-spacing: 0.18em;
 }
 
-.version{
-
-    font-size:32px;
-    margin-bottom:10px;
-
+main {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 0 24px 70px;
 }
 
-.desc{
-
-    margin-bottom:20px;
-    line-height:1.7;
-
+.intro {
+    color: #66645C;
+    font-size: 14px;
+    line-height: 2;
+    margin-bottom: 55px;
 }
 
-.release{
-
-    color:#ffd54f;
-    font-size:15px;
-    margin-bottom:12px;
-
+.section-label {
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.16em;
+    margin-bottom: 18px;
 }
 
-a.button{
-
-    display:inline-block;
-    padding:12px 30px;
-    background:#00bcd4;
-    color:white;
-    text-decoration:none;
-    border-radius:8px;
-    font-size:20px;
-
+.latest {
+    border-top: 2px solid var(--eel);
+    border-bottom: 1px solid var(--line);
+    padding: 28px 0 32px;
+    margin-bottom: 55px;
 }
 
-a.button:hover{
-
-    background:#00acc1;
-
+.latest .version {
+    color: var(--eel);
+    font-size: clamp(28px, 5vw, 38px);
+    font-weight: 600;
+    margin-bottom: 12px;
 }
 
-footer{
-
-    margin-top:50px;
-    padding:20px;
-    color:#cccccc;
-    font-size:14px;
-
+.latest .desc {
+    color: #66645C;
+    font-size: 14px;
+    line-height: 1.9;
+    margin: 18px 0 24px;
 }
 
+.button {
+    display: inline-block;
+    padding: 12px 28px;
+    background: var(--eel);
+    color: #fff;
+    text-decoration: none;
+    font-size: 13px;
+    letter-spacing: 0.08em;
+    transition: opacity 0.2s;
+}
+
+.button:hover {
+    opacity: 0.78;
+}
+
+.archive {
+    border-top: 1px solid var(--line);
+}
+
+.archive-item {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 20px;
+    padding: 22px 4px;
+    border-bottom: 1px solid var(--line);
+}
+
+.archive-version {
+    font-size: 16px;
+    font-weight: 500;
+}
+
+.archive-desc {
+    color: var(--muted);
+    font-size: 12px;
+    margin-top: 6px;
+}
+
+.archive a {
+    color: var(--eel);
+    font-size: 12px;
+    text-decoration: none;
+    white-space: nowrap;
+}
+
+.archive a:hover {
+    text-decoration: underline;
+}
+
+footer {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 25px 24px 40px;
+    color: var(--muted);
+    font-size: 11px;
+    letter-spacing: 0.08em;
+}
+
+@media (max-width: 600px) {
+    header {
+        padding-top: 55px;
+    }
+
+    .archive-item {
+        align-items: flex-start;
+    }
+}
 </style>
-
 </head>
 
 <body>
 
 <header>
-
-<h1>ウナギの迷宮</h1>
-
-<div class="subtitle">UNAGI LABYRINTH</div>
-
+    <div class="eyebrow">UNAGI LABYRINTH</div>
+    <h1>ウナギの迷宮</h1>
+    <div class="subtitle">A SMALL BROWSER GAME PROJECT</div>
 </header>
 
 <main>
 
-<p>
-ウナギが迷宮を攻略するブラウザゲームです。<br>
-開発の歩みとして、公開した各バージョンを遊ぶことができます。
-</p>
+    <p class="intro">
+        ウナギが迷宮を攻略するブラウザゲーム。<br>
+        開発の歩みとして、これまでのバージョンを公開しています。
+    </p>
 
-<div class="card latest">
+    <div class="section-label">LATEST VERSION</div>
 
-<div class="version">Version 1.8.0-alpha1</div>
+    <section class="latest">
+        <div class="version">Version 2.1.0</div>
 
-<div class="release">
-Latest Release
-</div>
+        <div class="desc">
+            Stage 1・Stage 2を収録した最新版。<br>
+            迷宮探索とサバイバル、2つのゲームモードを楽しめます。
+        </div>
 
-<div class="desc">
-ゴール演出・タイム表示・リトライ対応版。<br>
-迷路クリア時に CLEAR 画面と経過タイムを表示し、<br>
-同じ迷路へすぐ再挑戦できるようになりました。
-</div>
+        <a class="button" href="v2/">PLAY VERSION 2.1.0 →</a>
+    </section>
 
-<a class="button" href="v1_8/">
-▶ PLAY
-</a>
+    <div class="section-label">DEVELOPMENT ARCHIVE</div>
 
-</div>
+    <div class="archive">
 
-<div class="card">
+        <div class="archive-item">
+            <div>
+                <div class="archive-version">Version 1.8.0-alpha1</div>
+                <div class="archive-desc">
+                    ゴール演出・タイム表示・リトライ対応版
+                </div>
+            </div>
+            <a href="v1_8/">PLAY →</a>
+        </div>
 
-<div class="version">Version 2.0</div>
+        <div class="archive-item">
+            <div>
+                <div class="archive-version">Version 1.7.0-beta1</div>
+                <div class="archive-desc">
+                    プレイヤーキャラクター完成版
+                </div>
+            </div>
+            <a href="v1_7/">PLAY →</a>
+        </div>
 
-<div class="desc">
-Coming Soon<br>
-ゲームシステムをさらに発展させた次期バージョンを開発予定です。
-</div>
+        <div class="archive-item">
+            <div>
+                <div class="archive-version">Version 1.0.1</div>
+                <div class="archive-desc">
+                    基本システム完成版・最初の公開バージョン
+                </div>
+            </div>
+            <a href="v1/">PLAY →</a>
+        </div>
 
-</div>
-
-<div class="card">
-
-<div class="version">Version 3.0</div>
-
-<div class="desc">
-Future Vision<br>
-さらなる進化版を構想中。
-</div>
-
-</div>
-
-<div class="card">
-
-<div class="version">Version 1.7.0-beta1</div>
-
-<div class="release">
-Archive
-</div>
-
-<div class="desc">
-プレイヤーキャラクター完成版。<br>
-頭部・胸びれ・尾先・体色などを全面的にブラッシュアップし、<br>
-より自然なウナギらしい泳ぎを実現しました。
-</div>
-
-<a class="button" href="v1_7/">
-▶ PLAY
-</a>
-
-</div>
-
-<div class="card">
-
-<div class="version">Version 1.0.1</div>
-
-<div class="release">
-Archive
-</div>
-
-<div class="desc">
-基本システム完成版。<br>
-『ウナギの迷宮』最初の公開バージョンです。
-</div>
-
-<a class="button" href="v1/">
-▶ PLAY
-</a>
-
-</div>
+    </div>
 
 </main>
 
 <footer>
-
-© 2026 UNAGI LABYRINTH
-
+    © 2026 UNAGI LABYRINTH
 </footer>
 
 </body>
