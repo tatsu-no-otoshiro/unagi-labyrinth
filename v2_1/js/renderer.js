@@ -812,17 +812,17 @@ export class Renderer {
 	    // 描画
 	    // --------------------
 
-            // 胸びれ
-	    this.drawPectoralFins(ctx, drawPoints);
-
             // 一本線
 	    this.drawBodyLine(ctx, drawPoints);
 
-	    // 節
+            // 節
 	    this.drawBodySegments(ctx, drawPoints);
 
-            // 尾端
+	    // 尾端
 	    this.drawTailTip(ctx, drawPoints);
+
+            // 胸びれ
+	    this.drawPectoralFins(ctx, drawPoints);
 
         }
 
@@ -1139,11 +1139,11 @@ export class Renderer {
 	const py = ux;
 
 	// 左右の付け根
-	const leftFinX  = base.x + px * 2;
-	const leftFinY  = base.y + py * 2;
+	const leftFinX  = base.x + px * 1;
+	const leftFinY  = base.y + py * 1;
 
-	const rightFinX = base.x - px * 2;
-	const rightFinY = base.y - py * 2;
+	const rightFinX = base.x - px * 1;
+	const rightFinY = base.y - py * 1;
 
 	ctx.fillStyle = CONFIG.COLORS.FIN;
 
