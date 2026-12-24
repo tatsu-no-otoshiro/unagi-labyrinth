@@ -82,7 +82,7 @@ export class Game {
 
     }
 
-    start() {
+    start(stageNumber = 1) {
 
         this.startTime = performance.now();
         this.clearTime = 0;
@@ -94,8 +94,8 @@ export class Game {
 
         this.maxEnemies = 4;
 
-        // Stage1 テスト
-        this.maze.setStage(1);
+        // 選択されたステージを読み込む
+        this.maze.setStage(stageNumber);
 
         // 敵を初期化
         if (this.maze.stage === 2) {
