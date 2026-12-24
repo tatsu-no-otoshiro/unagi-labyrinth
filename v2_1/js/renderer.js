@@ -824,25 +824,6 @@ export class Renderer {
             // 胸びれ
 	    this.drawPectoralFins(ctx, drawPoints);
 
-            // 胸びれの付け根を胴体で覆う
-            const finBase = drawPoints[1];
-
-            const finBaseRadius =
-                this.game.maze.tileSize < 40
-                    ? CONFIG.BODY_RADIUS * 0.88
-                    : CONFIG.BODY_RADIUS;
-
-            tx.fillStyle = CONFIG.COLORS.EEL;
-            ctx.beginPath();
-            ctx.arc(
-                finBase.x,
-                finBase.y,
-                finBaseRadius,
-                0,
-                Math.PI * 2
-            );
-            ctx.fill();
-
         }
 
         // 頭
