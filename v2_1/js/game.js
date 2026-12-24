@@ -344,7 +344,7 @@ export class Game {
 
     restart() {
 
-        this.start();
+        this.start(this.maze.stage);
 
     }
 
