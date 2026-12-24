@@ -1116,7 +1116,10 @@ export class Renderer {
 	if (drawPoints.length < 4) return;
 	
 	// 胸びれの付け根（最初の胴体）
-	const base = drawPoints[1];
+	const base = {
+   	 x: drawPoints[1].x + (drawPoints[0].x - drawPoints[1].x) * 0.2,
+   	 y: drawPoints[1].y + (drawPoints[0].y - drawPoints[1].y) * 0.2
+	};
 
 	// 次の節
 	const next = drawPoints[2];
@@ -1139,11 +1142,11 @@ export class Renderer {
 	const py = ux;
 
 	// 左右の付け根
-	const leftFinX  = base.x + px * 1;
-	const leftFinY  = base.y + py * 1;
+	const leftFinX  = base.x + px * 2;
+	const leftFinY  = base.y + py * 2;
 
-	const rightFinX = base.x - px * 1;
-	const rightFinY = base.y - py * 1;
+	const rightFinX = base.x - px * 2;
+	const rightFinY = base.y - py * 2;
 
 	ctx.fillStyle = CONFIG.COLORS.FIN;
 
