@@ -70,16 +70,6 @@ export class Game {
 
         });
 
-        // クリア画面タップ／クリックでリトライ
-        const retry = () => {
-            if (this.isCleared || this.isGameOver) {
-                this.restart();
-            }
-        };
-
-        this.canvas.addEventListener("click", retry);
-        this.canvas.addEventListener("touchstart", retry);
-
     }
 
     start(stageNumber = 1) {
@@ -298,6 +288,11 @@ export class Game {
 
         this.isGameOver = false;
 
+        // 結果画面を表示
+        if (this.onResult) {
+            this.onResult();
+        }
+
     }
 
     gameOver() {
@@ -307,6 +302,11 @@ export class Game {
 
         this.isGameOver = true;
         this.isCleared = false;
+
+        // 結果画面を表示
+        if (this.onResult) {
+            this.onResult();
+        }
 
     }
 
