@@ -59,3 +59,34 @@ canvas {
     position: fixed;
     inset: 0;
 }
+
+/* 結果画面の選択肢 */
+#result-select {
+    position: fixed;
+    inset: 0;
+    display: none;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 16px;
+    z-index: 20;
+    pointer-events: none;
+}
+
+#result-select button {
+    width: 240px;
+    padding: 16px;
+    border: 1px solid #F5F1E8;
+    border-radius: 4px;
+    background: #5b5538;
+    color: #F5F1E8;
+    font-size: 16px;
+    letter-spacing: 0.08em;
+    cursor: pointer;
+    pointer-events: auto;
+}
+
+#result-select button:hover {
+    background: #F5F1E8;
+    color: #252522;
+}
